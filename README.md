@@ -1,4 +1,5 @@
 # GestorMail
+<<<<<<< HEAD
 
 Cliente de correo de escritorio multiplataforma que unifica múltiples cuentas (Gmail, Outlook, Yahoo, iCloud e IMAP) en una sola bandeja de entrada, con soporte para plantillas de correo, contactos y grupos de contactos. Proyecto de portafolio 100 % local, sin servidor ni backend externo.
 
@@ -29,3 +30,6 @@ Cliente de correo de escritorio multiplataforma que unifica múltiples cuentas (
    ```bash
    npm run tauri build
    ```
+=======
+aplicación que te permite enviar, recibir y organizar tus correos desde un solo lugar, unificando distintas cuentas
+>>>>>>> 87da5af5bcf3a57ac34af3d2600c4c3947d8686d
