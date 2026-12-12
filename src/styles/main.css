@@ -1,0 +1,383 @@
+/* Estilos base simples para la interfaz de tres zonas de GestorMail */
+
+:root {
+  --bg-app: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-sidebar: #1e293b;
+  --bg-sidebar-hover: #334155;
+  --bg-selected: #eff6ff;
+  --border-color: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-sidebar: #e2e8f0;
+  --accent: #2563eb;
+  --accent-text: #ffffff;
+  --ok: #16a34a;
+  --error: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-app);
+}
+
+/* Distribución principal: menú lateral | lista de correos | panel de lectura */
+.app-shell {
+  display: grid;
+  grid-template-columns: 240px 340px 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* --- Menú lateral --- */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-sidebar);
+  color: var(--text-sidebar);
+  padding: 16px;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.btn-primary {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.section-label {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.folder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-sidebar);
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-item:hover {
+  background-color: var(--bg-sidebar-hover);
+}
+
+.sidebar-item.is-active {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.badge {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.2);
+  font-size: 0.75rem;
+}
+
+.account-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.account-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.account-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.account-email {
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.account-provider {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #334155;
+  font-size: 0.78rem;
+}
+
+.db-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.db-indicator::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.db-indicator.is-ok {
+  color: #86efac;
+}
+
+.db-indicator.is-error {
+  color: #fca5a5;
+}
+
+/* --- Lista de correos --- */
+.mail-list-panel {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border-right: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.mail-list-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.panel-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-app);
+  font-size: 0.85rem;
+}
+
+.mail-list-items {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.mail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mail-item:hover {
+  background-color: #f8fafc;
+}
+
+.mail-item.is-selected {
+  background-color: var(--bg-selected);
+  border-left: 3px solid var(--accent);
+}
+
+.mail-item-top,
+.mail-item-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mail-sender {
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.mail-item.is-unread .mail-sender,
+.mail-item.is-unread .mail-subject {
+  font-weight: 700;
+}
+
+.mail-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.mail-subject {
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+.mail-snippet {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.provider-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+  color: #334155;
+  font-size: 0.7rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.empty-state {
+  padding: 24px 16px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* --- Panel de lectura --- */
+.mail-reader-panel {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  overflow-y: auto;
+}
+
+.reader-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reader-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reader-subject {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.reader-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.reader-to {
+  font-size: 0.84rem;
+}
+
+.meta-muted {
+  color: var(--text-muted);
+}
+
+.reader-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.btn-secondary {
+  padding: 6px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-app);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  cursor: not-allowed;
+}
+
+.reader-body {
+  padding: 24px;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.reader-body p {
+  margin: 0 0 14px;
+}
+
+.reader-empty {
+  margin: auto;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}

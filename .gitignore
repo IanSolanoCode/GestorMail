@@ -1,0 +1,29 @@
+# Dependencias y compilaciones
+node_modules/
+dist/
+dist-ssr/
+target/
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Variables de entorno y secretos locales
+.env
+.env.*
+
+# Bases de datos locales generadas en desarrollo
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Editores y sistema operativo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.sw?
